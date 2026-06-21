@@ -1,0 +1,21 @@
+# secrets / env
+.env
+*.env
+
+# python
+__pycache__/
+*.pyc
+
+# data artifacts (연구 데이터는 레포에 포함하지 않음)
+*.csv
+*.jsonl
+*.json
+!**/learned_rules.json
+batches*/
+daily_counts_*.csv
+articles_*.csv
+bodies_*.jsonl
+
+# os
+.DS_Store
+Thumbs.db
