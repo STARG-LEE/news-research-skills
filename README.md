@@ -37,5 +37,13 @@ export DB_NAME=articlepush
 ```
 `.env.example` 참고. 스키마는 `article-pipeline/references/db_schema.md`.
 
+## [`colab/`](colab/) — 학생용 Colab 파이프라인 (Claude Code 불필요)
+이슈(회사) 한 건을 **수집 → 본문추출 → 분류(gpt-4o-mini) → DB적재 → 임베딩(bge-m3) → 분석**까지
+Colab에서 함수 호출만으로 실행. PE/비PE 부정이슈 "기사 밀어내기" 연구 실습용.
+- `이슈분석_학생용.ipynb` — 스텝별 노트북 (Colab 업로드 후 Run all). 8개 이슈 설정 내장.
+- `event_pipeline.py` — 파이프라인 함수 모듈 (collect/extract/classify/load/embed/analyze).
+- 비밀은 **Colab Secrets**로: `OPENAI_API_KEY`, `DB_HOST`/`DB_USER`/`DB_PASSWORD`, `MID_HOST`/`MID_USER`/`MID_PASSWORD`.
+- 분석: 생산량(찍어내기)·일별 동조화(코사인)·패널 단위근(충격 끈끈함).
+
 ## License
 MIT
